@@ -3,10 +3,6 @@
 Install Renard for Firefox from
 [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/renard-pixel-fox/).
 
-## Introduction
-
-<!-- Introduction: to be written by the owner -->
-
 ## What it does
 
 ![Renard's answer bubble open beside the fox on a dark page, answering "why 256 per token vector"](docs/screenshot.webp)
