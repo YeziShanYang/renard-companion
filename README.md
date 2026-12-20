@@ -4,21 +4,19 @@ Install Renard for Firefox from https://addons.mozilla.org/en-US/firefox/addon/r
 
 ![Renard's answer bubble open beside the fox on a dark page, answering "why 256 per token vector"](docs/screenshot.webp)
 
-Pixel-art fox in the side margins of claude.ai, chatgpt.com, and any https site
-you turn it on for. Click the fox to ask about the page. Between questions it
-wanders and naps.
+Renard is a pixel-art fox that lives in the side margins of claude.ai and
+chatgpt.com, or any other site you turn him on for. Click Renard to ask questions
+about the page without polluting your context window! When he isn't busy, he naps
+or wanders off to the side.
 
-- Built-in Gemma on WebGPU, offline after a one-time download. No API key.
-- Or an Anthropic, OpenAI, or Gemini key (Gemini has a free plan).
-- Read chat (Read page on other sites) sends the conversation or page text with
-  your question. Hidden text is dropped, and the bubble warns if the text has
-  instructions aimed at AI assistants.
-- Screenshot a region with the camera button, or paste/drop an image. API
-  models only.
-- Fox lines (`src/lines.json`) and animations are scripted. The model only
-  writes answers.
+## Features
 
-Firefox is the main target. Chrome loads from source for now.
+- Built-in model (Gemma on WebGPU) support, offline after a one-time download
+- API key support for Anthropic, OpenAI and Gemini
+- Read chat functionality to send the conversation or page text along with your
+  question
+- Prompt-injection warnings when that text has instructions aimed at the model
+- Screenshots with the camera button, or paste or drop in an image (API models)
 
 ## Setup
 
