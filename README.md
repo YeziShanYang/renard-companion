@@ -36,8 +36,8 @@ scripts: `npm ci --ignore-scripts && npm run vendor`.
 
 Elthen's "2D Pixel Art Fox Sprites" can't be redistributed on its own, so it's
 not in the repo. Download it from itch.io and save the sheet as
-`src/assets/fox-sprite-sheet.png` (448×224, 32×32 frames, 14 columns × 7 rows, facing right).
-Without it Renard shows a static placeholder fox.
+`src/assets/fox-sprite-sheet.png` (448×224, 32×32 frames, 14 columns × 7 rows,
+facing right). Without it Renard shows a static placeholder fox.
 
 Toolbar icons are original, drawn by `scripts/make-icons.mjs` (`npm run icons`)
 and committed.
@@ -112,13 +112,12 @@ Toolbar menu:
 - On this site: per-site toggle, asks for access to just that site (https only)
 - Open settings
 
-Every website (settings → Sites) asks once for access to all websites and runs
-on every https page. On this site then opts single sites out. Turning it off
+Every website (settings → Sites) asks once for access to all websites, then
+runs on every https page. On this site opts single sites out. Turning it off
 stops Renard on sites you didn't add. Firefox gives the access back. Chrome
 keeps it until removed in extension settings, since revoking it would also
-revoke claude.ai and the provider APIs.
-If the browser revokes it, the switch stays on and settings shows Allow access
-until it's granted again.
+revoke claude.ai and the provider APIs. If the browser revokes it, the switch
+stays on and settings shows Allow access.
 
 Rebind shortcuts at `about:addons` → gear → Manage Extension Shortcuts, or
 `chrome://extensions/shortcuts`. Alt is Option on macOS. Shortcuts work inside
@@ -127,13 +126,9 @@ text fields too, because Renard listens for them itself.
 ## Privacy
 
 No Renard server. Questions go straight to the chosen provider, or stay local
-with the built-in model. Page text is read only when you send with Read chat on.
-Screenshots are taken only after a camera click and area pick. Neither is
-stored.
-
-API keys are stored unencrypted in IndexedDB on the extension's origin. Only the
-background script reads them. Websites and Renard's page scripts can't open that
-database. See [PRIVACY.md](PRIVACY.md).
+with the built-in model. API keys are stored unencrypted in IndexedDB on the
+extension's origin and read only by the background script. Details in
+[PRIVACY.md](PRIVACY.md).
 
 ## How it works
 
@@ -193,9 +188,10 @@ where supported, because some CSPs block inline styles.
   answers and downloads keep Firefox from suspending the idle background page
   after ~30 s. Engine code ships in the package. Only weights are downloaded.
 - `shared/providers/`: one file per provider, each calling the API with
-  `fetch` and parsing the SSE stream. Anthropic Messages (`anthropic-version: 2026-10-21`), OpenAI Responses,
-  Gemini `streamGenerateContent?alt=sse` with the key in `x-goog-api-key`,
-  never the URL.
+  `fetch` and parsing the SSE stream. Anthropic Messages
+  (`anthropic-version: 2026-10-21`), OpenAI Responses, Gemini
+  `streamGenerateContent?alt=sse` with the key in `x-goog-api-key`, never the
+  URL.
 
 Optional fields (low effort, refusal fallbacks, reasoning effort, Gemini
 thinking level) are sent when the model supports them. If the model rejects
@@ -221,17 +217,18 @@ npm run test:chrome   # the same in a headless Chrome
 ```
 
 `test:firefox` and `test:chrome` need that browser installed (`FIREFOX_BIN` /
-`CHROME_BIN` to override). They run `test/e2e/tour-suite.mjs` on fresh
-profiles: install, skip, update from 0.1.3, replay, reduced motion, dark mode,
-phone and short-window sizes. Stress cases cover spammed clicks and keys,
-mid-step resizes, drags across the frame, replay spam, and finishing in one of
-two settings tabs. Each scenario checks that no setting changed by accident and
-the page is cleanly in or out of the tour. A last check opens the toolbar popup
-in a tab. Screenshots go to `dist/e2e-shots/<browser>/`. The update scenario
-needs `dist/renard-<browser>-0.1.3.zip` (or `--old` with a pre-0.1.4 zip) and is
-skipped without it.
+`CHROME_BIN` to override). Each scenario in `test/e2e/tour-suite.mjs` runs on a
+fresh profile, then checks that no setting changed by accident and the page is
+cleanly in or out of the tour:
 
-Release steps for AMO and the Chrome Web Store: [docs/publishing.md](docs/publishing.md).
+- install, skip, update from 0.1.3, replay, reduced motion, dark mode, phone
+  and short-window sizes
+- stress: spammed clicks and keys, mid-step resizes, drags across the frame,
+  replay spam, finishing in one of two settings tabs
+
+Screenshots go to `dist/e2e-shots/<browser>/`. The update scenario needs
+`dist/renard-<browser>-0.1.3.zip` (or `--old` with a pre-0.1.4 zip) and is
+skipped without it.
 
 Permanent Firefox install: sign as an unlisted add-on on addons.mozilla.org
 (free, automatic), or use Developer Edition with
