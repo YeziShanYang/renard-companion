@@ -12,7 +12,7 @@ or wanders off to the side.
 ## Features
 
 - Built-in model (Gemma on WebGPU) support, offline after a one-time download
-- API key support for Anthropic, OpenAI and Gemini
+- API key support for Anthropic, OpenAI, and Gemini
 - Read chat functionality to send the conversation or page text along with your
   question
 - Prompt-injection warnings when that text has instructions aimed at the model
